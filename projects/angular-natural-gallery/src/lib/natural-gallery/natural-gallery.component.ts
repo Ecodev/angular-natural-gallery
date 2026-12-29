@@ -38,21 +38,21 @@ export class NaturalGalleryComponent<T extends ModelAttributes = ModelAttributes
 
     public readonly gallery: Promise<Natural<T>>;
 
-    private resolve!: (value: Natural<T>) => void;
+    #resolve!: (value: Natural<T>) => void;
 
-    private _items: T[] = [];
+    #items: T[] = [];
 
-    private creationTimeout: ReturnType<typeof setTimeout> | undefined;
+    #creationTimeout: ReturnType<typeof setTimeout> | undefined;
 
     @Input()
     public set items(items: T[]) {
-        this._items = items;
+        this.#items = items;
         this.gallery.then(gallery => gallery.setItems(items));
     }
 
     public constructor() {
         this.gallery = new Promise<Natural<T>>(resolve => {
-            this.resolve = resolve;
+            this.#resolve = resolve;
         });
 
         effect(() => {
@@ -70,7 +70,7 @@ export class NaturalGalleryComponent<T extends ModelAttributes = ModelAttributes
     }
 
     public ngOnInit(): void {
-        this.creationTimeout = setTimeout(() => {
+        this.#creationTimeout = setTimeout(() => {
             const gallery = new Natural<T>(this.galleryElement().nativeElement, this.options(), this.scrollable());
 
             gallery.addEventListener('select', ev => {
@@ -97,16 +97,16 @@ export class NaturalGalleryComponent<T extends ModelAttributes = ModelAttributes
                 this.selectionModeActive.set(ev.detail);
             });
 
-            if (this._items.length) {
-                gallery.setItems(this._items);
+            if (this.#items.length) {
+                gallery.setItems(this.#items);
             }
 
-            this.resolve(gallery);
+            this.#resolve(gallery);
         });
     }
 
     public ngOnDestroy(): void {
-        clearTimeout(this.creationTimeout);
+        clearTimeout(this.#creationTimeout);
         this.gallery.then(gallery => gallery.destroy());
     }
 }

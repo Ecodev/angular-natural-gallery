@@ -25,11 +25,11 @@ export class AppComponent {
         labelVisibility: LabelVisibility.ALWAYS,
     };
 
-    private labelHoverActivated = this.options.labelVisibility === LabelVisibility.HOVER;
+    #labelHoverActivated = this.options.labelVisibility === LabelVisibility.HOVER;
 
     public constructor() {
-        this.items1 = images.slice(0, images.length / 2).map(this.mapImages);
-        this.items2 = images.slice(images.length / 2).map(this.mapImages);
+        this.items1 = images.slice(0, images.length / 2).map(this.#mapImages);
+        this.items2 = images.slice(images.length / 2).map(this.#mapImages);
         this.items = this.items1;
     }
 
@@ -38,11 +38,11 @@ export class AppComponent {
     }
 
     protected toggleLabelHover(): void {
-        this.labelHoverActivated = !this.labelHoverActivated;
-        this.gallery().gallery.then(gallery => gallery.setLabelHover(this.labelHoverActivated));
+        this.#labelHoverActivated = !this.#labelHoverActivated;
+        this.gallery().gallery.then(gallery => gallery.setLabelHover(this.#labelHoverActivated));
     }
 
-    private mapImages(i: Image): Model {
+    #mapImages(i: Image): Model {
         return {
             thumbnailSrc: i.urls.small,
             thumbnailWidth: (400 * i.width) / i.height,
