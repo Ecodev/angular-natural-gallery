@@ -74,20 +74,24 @@
         },
         "angular-natural-gallery": {
             "root": "projects/angular-natural-gallery",
-            "sourceRoot": "projects/angular-natural-gallery/src",
+            "sourceRoot": "projects/angular-natural-gallery",
             "projectType": "library",
             "prefix": "lib",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
                         "tsConfig": "projects/angular-natural-gallery/tsconfig.lib.json",
-                        "project": "projects/angular-natural-gallery/ng-package.json"
+                        "outputPath": "dist/angular-natural-gallery",
+                        "allowedNonPeerDependencies": [
+                            "@ecodev/natural-gallery-js",
+                            "photoswipe",
+                            "photoswipe/lightbox"
+                        ],
+                        "deleteOutputPath": false
                     },
                     "configurations": {
-                        "production": {
-                            "project": "projects/angular-natural-gallery/ng-package.prod.json"
-                        },
+                        "production": {},
                         "development": {}
                     },
                     "defaultConfiguration": "production"
